@@ -130,6 +130,19 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <section
+          className="platforms-section"
+          id="platforms"
+          aria-label="Supported platforms"
+        >
+          <p className="platforms-eyebrow">Platforms</p>
+          <h2 className="platforms-heading">Follow sources wherever you read</h2>
+          <p className="platforms-subtitle">
+            RSS feeds, independent blogs, and email newsletters in one calm
+            stream—built for the open web.
+          </p>
+        </section>
       </main>
     </div>
   );
