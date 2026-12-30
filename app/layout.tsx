@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Opensfeed",
+  title: "Opensfeed — Give your AI access to the source.",
   description:
-    "Follow RSS feeds, blogs, and open web publications in one calm, distraction-free stream.",
+    "Opensfeed gives your AI the real data behind the link. Everything that was said, shown and shared, ready for your AI to read.",
 };
 
 export default function RootLayout({

@@ -93,16 +93,17 @@
 }
 
 .site-header-btn-outline {
-  color: #d8ccff;
+  color: var(--text-primary);
   font-weight: 500;
-  background-color: rgba(167, 139, 250, 0.1);
-  border: 1px solid rgba(167, 139, 250, 0.34);
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(8px);
 }
 
 .site-header-btn-outline:hover {
-  color: #f3efff;
-  background-color: rgba(167, 139, 250, 0.2);
-  border-color: rgba(167, 139, 250, 0.55);
+  color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .site-header-cta {

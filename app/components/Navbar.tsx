@@ -56,6 +56,9 @@ export function Navbar() {
             <Link href="/#platforms" className="site-nav-link">
               Platforms
             </Link>
+            <Link href="/connect" className="site-nav-link">
+              Connect
+            </Link>
             <Link href="/docs" className="site-nav-link">
               Docs
             </Link>
