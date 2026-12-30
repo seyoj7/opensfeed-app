@@ -1,33 +1,8 @@
 import { Navbar } from "./components/Navbar";
+import { ArchitectureDiagram } from "./components/ArchitectureDiagram";
+import DemoVideo from "./components/DemoVideo";
 import PixelBlast from "./components/PixelBlast";
 import "./page.css";
-
-const samplePost = {
-  source: "@designeng",
-  url: "https://example.com/posts/fluid-layouts-demo",
-  text: "Quick walkthrough of how we replaced six media queries with container queries and fluid clamp() spacing on our card grid.",
-};
-
-const sampleFrames = [
-  { timestamp: "00:08", caption: "Desktop grid before refactor" },
-  { timestamp: "00:24", caption: "Container query breakpoint switch" },
-  { timestamp: "00:41", caption: "Mobile layout reflowing smoothly" },
-];
-
-const sampleTranscript = [
-  {
-    time: "00:00",
-    line: "Right now this card grid relies on six separate viewport breakpoints.",
-  },
-  {
-    time: "00:18",
-    line: "Wrapping it in a container lets each card respond to its own slot width.",
-  },
-  {
-    time: "00:36",
-    line: "At narrow widths it collapses cleanly with zero extra media queries.",
-  },
-];
 
 export default function Home() {
   return (
@@ -80,70 +55,109 @@ export default function Home() {
         </section>
 
         <section
-          className="preview-section"
+          className="demo-section"
           id="preview"
-          aria-label="Extracted link preview"
+          aria-label="Opensfeed demo"
         >
-          <div className="preview-glow" aria-hidden="true" />
-          <div className="preview-frame">
-            <div className="preview-topbar">
-              <div className="preview-dots" aria-hidden="true">
-                <span />
-                <span />
-                <span />
-              </div>
-              <span className="preview-topbar-label">opensfeed / response</span>
-              <span className="preview-topbar-meta">{samplePost.source}</span>
-            </div>
-
-            <div className="preview-extract" id="features">
-              <div className="preview-block">
-                <p className="preview-block-label">Post</p>
-                <p className="preview-post-url">{samplePost.url}</p>
-                <p className="preview-post-text">{samplePost.text}</p>
-              </div>
-
-              <div className="preview-block">
-                <p className="preview-block-label">Video frames</p>
-                <div className="preview-frames-grid">
-                  {sampleFrames.map((frame) => (
-                    <figure key={frame.timestamp} className="preview-frame-card">
-                      <div
-                        className="preview-frame-placeholder"
-                        aria-hidden="true"
-                      >
-                        <span className="preview-frame-timestamp">
-                          {frame.timestamp}
-                        </span>
-                      </div>
-                      <figcaption className="preview-frame-caption">
-                        {frame.caption}
-                      </figcaption>
-                    </figure>
-                  ))}
+          <div className="demo-copy">
+            <p className="section-label">Demo</p>
+            <h2 className="demo-heading">Paste a link. Ask anything.</h2>
+            <p className="demo-subtitle">
+              Your AI reads the post, watches the video and answers.
+            </p>
+            <ul className="demo-features">
+              <li className="demo-feature-row">
+                <span className="demo-feature-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                  </svg>
+                </span>
+                <div className="demo-feature-text">
+                  <span className="demo-feature-title">Just paste the link</span>
+                  <span className="demo-feature-subtitle">
+                    We grab the caption and the video for you.
+                  </span>
                 </div>
-              </div>
+                <span className="demo-feature-value">Instant</span>
+              </li>
 
-              <div className="preview-block">
-                <p className="preview-block-label">Transcript</p>
-                <ul className="preview-transcript-list">
-                  {sampleTranscript.map((segment) => (
-                    <li
-                      key={segment.time}
-                      className="preview-transcript-item"
-                    >
-                      <span className="preview-transcript-time">
-                        {segment.time}
-                      </span>
-                      <span className="preview-transcript-line">
-                        {segment.line}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+              <li className="demo-feature-row">
+                <span className="demo-feature-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="3" y="4" width="18" height="14" rx="2" />
+                    <path d="M8 20h8" />
+                    <path d="M12 18v2" />
+                  </svg>
+                </span>
+                <div className="demo-feature-text">
+                  <span className="demo-feature-title">Any MCP client</span>
+                  <span className="demo-feature-subtitle">
+                    Claude, Cursor, VS Code
+                  </span>
+                </div>
+                <span className="demo-feature-value">Works</span>
+              </li>
+
+              <li className="demo-feature-row">
+                <span className="demo-feature-icon" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.75"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <ellipse cx="12" cy="5" rx="8" ry="3" />
+                    <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                    <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" />
+                  </svg>
+                </span>
+                <div className="demo-feature-text">
+                  <span className="demo-feature-title">
+                    Every frame, every word
+                  </span>
+                  <span className="demo-feature-subtitle">
+                    Video frames and a full transcript, not just text.
+                  </span>
+                </div>
+                <span className="demo-feature-value">Included</span>
+              </li>
+            </ul>
           </div>
+
+          <DemoVideo className="demo-video" />
+        </section>
+
+        <section
+          className="architecture-section"
+          id="architecture"
+          aria-label="Architecture"
+        >
+          <p className="section-label">Architecture</p>
+          <h2 className="architecture-heading">How one link reaches your AI</h2>
+          <ArchitectureDiagram />
         </section>
 
         <section
@@ -151,7 +165,7 @@ export default function Home() {
           id="platforms"
           aria-label="Supported platforms"
         >
-          <p className="platforms-eyebrow">Platforms</p>
+          <p className="section-label">Platforms</p>
           <h2 className="platforms-heading">Follow sources wherever you read</h2>
           <p className="platforms-subtitle">
             RSS feeds, independent blogs, and email newsletters in one calm

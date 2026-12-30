@@ -11,7 +11,7 @@ export default function ConnectPage() {
 
       <main className="connect-main">
         <div className="connect-card">
-          <p className="connect-eyebrow">MCP</p>
+          <p className="section-label">MCP</p>
           <h1 className="connect-title">Connect your AI client</h1>
           <p className="connect-subtitle">
             Give your AI client direct access to Opensfeed over the Model

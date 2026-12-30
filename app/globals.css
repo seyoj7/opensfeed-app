@@ -42,3 +42,13 @@ button {
   background: none;
   cursor: pointer;
 }
+
+.section-label {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  margin-bottom: 0.75rem;
+}

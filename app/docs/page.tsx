@@ -9,7 +9,7 @@ export default function DocsPage() {
 
       <main className="docs-main">
         <div className="docs-card">
-          <p className="docs-eyebrow">Documentation</p>
+          <p className="section-label">Documentation</p>
           <h1 className="docs-title">Docs are coming soon</h1>
           <p className="docs-subtitle">
             We&apos;re putting together guides for connecting feeds, importing

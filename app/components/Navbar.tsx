@@ -50,8 +50,8 @@ export function Navbar() {
           </Link>
 
           <nav className="site-nav" aria-label="Primary navigation">
-            <Link href="/#features" className="site-nav-link">
-              Features
+            <Link href="/#architecture" className="site-nav-link">
+              Architecture
             </Link>
             <Link href="/#platforms" className="site-nav-link">
               Platforms
