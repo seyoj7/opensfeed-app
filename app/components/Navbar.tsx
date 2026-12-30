@@ -12,6 +12,18 @@ export function Navbar() {
   const [modalMode, setModalMode] = useState<AuthModalMode>(null);
 
   useEffect(() => {
+    const handleOpenAuth = (event: Event) => {
+      const mode = (event as CustomEvent<AuthModalMode>).detail;
+      setModalMode(mode === "signin" ? "signin" : "signup");
+    };
+
+    window.addEventListener("opensfeed:open-auth", handleOpenAuth);
+    return () => {
+      window.removeEventListener("opensfeed:open-auth", handleOpenAuth);
+    };
+  }, []);
+
+  useEffect(() => {
     if (!modalMode) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
