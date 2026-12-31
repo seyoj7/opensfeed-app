@@ -1,4 +1,5 @@
 import { Navbar } from "./components/Navbar";
+import { Footer } from "./components/Footer";
 import { ArchitectureDiagram } from "./components/ArchitectureDiagram";
 import { HeroActions } from "./components/HeroActions";
 import { SignUpButton } from "./components/SignUpButton";
@@ -311,6 +312,8 @@ export default function Home() {
           </div>
         </section>
       </main>
+
+      <Footer />
     </div>
   );
 }

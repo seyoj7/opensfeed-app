@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 // Add a clip by adding one line here.
 const CLIPS = [
-  "/opensfeed-instagram.mp4",
+  "/opensfeed-instagram.webm",
   "/videos/opensfeed-x.mp4",
   "/videos/opensfeed-reddit.mp4",
   "/videos/opensfeed-threads.mp4",

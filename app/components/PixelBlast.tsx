@@ -328,7 +328,7 @@ float hash(vec2 p) {
 void main() {
   float pixelSize = uPixelSize;
   vec2 screen = gl_FragCoord.xy;
-  vec4 empty = vec4(12.0 / 255.0, 13.0 / 255.0, 16.0 / 255.0, 1.0);
+  vec4 empty = uTransparent > 0.5 ? vec4(0.0) : vec4(12.0 / 255.0, 13.0 / 255.0, 16.0 / 255.0, 1.0);
 
   float lod = 0.0;
   float depthFade = 1.0;
@@ -439,8 +439,14 @@ void main() {
   }
 
   vec3 haze = color;
-  vec3 paper = vec3(12.0 / 255.0, 13.0 / 255.0, 16.0 / 255.0);
-  fragColor = vec4(mix(paper, lit, M) + haze * glow * (1.0 - M), 1.0);
+  if (uTransparent > 0.5) {
+    vec3 outRgb = lit * M + haze * glow * (1.0 - M);
+    float outAlpha = clamp(M + glow * (1.0 - M), 0.0, 1.0);
+    fragColor = vec4(outRgb, outAlpha);
+  } else {
+    vec3 paper = vec3(12.0 / 255.0, 13.0 / 255.0, 16.0 / 255.0);
+    fragColor = vec4(mix(paper, lit, M) + haze * glow * (1.0 - M), 1.0);
+  }
 }`;
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -823,7 +829,11 @@ const PixelBlast = ({
     const draw = () => {
       const s = settingsRef.current;
       gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.clearColor(12.0 / 255.0, 13.0 / 255.0, 16.0 / 255.0, 1.0);
+      if (s.transparent) {
+        gl.clearColor(0, 0, 0, 0);
+      } else {
+        gl.clearColor(12.0 / 255.0, 13.0 / 255.0, 16.0 / 255.0, 1.0);
+      }
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(mainShader.program);
       gl.activeTexture(gl.TEXTURE0);

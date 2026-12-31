@@ -36,13 +36,25 @@
   z-index: 0;
   pointer-events: none;
   background-color: transparent;
-  opacity: 0.38;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    black 55%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(to bottom, black 55%, transparent 100%);
+  opacity: 0.5;
+  -webkit-mask-image:
+    linear-gradient(to bottom, black 55%, transparent 100%),
+    radial-gradient(
+      ellipse 55% 55% at 50% 50%,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 0.55) 45%,
+      black 100%
+    );
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, black 55%, transparent 100%),
+    radial-gradient(
+      ellipse 55% 55% at 50% 50%,
+      rgba(0, 0, 0, 0.2) 0%,
+      rgba(0, 0, 0, 0.55) 45%,
+      black 100%
+    );
+  mask-composite: intersect;
 }
 
 .hero-inner {
@@ -147,9 +159,9 @@
   margin: 0 auto;
   padding: 2.5rem 1.75rem;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
-  align-items: center;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 2.5rem;
   scroll-margin-top: 5rem;
 }
 
@@ -238,18 +250,25 @@
 }
 
 .demo-video {
+  position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  max-width: 660px;
+  height: 100%;
+  justify-self: end;
   overflow: hidden;
   border-radius: 12px;
-  background-color: transparent;
+  background-color: #161616;
 }
 
 .demo-video video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: block;
-  width: 100%;
+  width: auto;
   height: 100%;
-  object-fit: cover;
+  max-width: none;
+  transform: translate(-50%, -50%);
 }
 
 .architecture-section {
@@ -368,17 +387,17 @@
   height: 100%;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.45;
+  opacity: 0.58;
   -webkit-mask-image: radial-gradient(
-    ellipse 60% 60% at 50% 50%,
+    ellipse 55% 60% at 50% 50%,
     transparent 0%,
-    transparent 38%,
+    rgba(0, 0, 0, 0.25) 40%,
     black 100%
   );
   mask-image: radial-gradient(
-    ellipse 60% 60% at 50% 50%,
+    ellipse 55% 60% at 50% 50%,
     transparent 0%,
-    transparent 38%,
+    rgba(0, 0, 0, 0.25) 40%,
     black 100%
   );
 }
@@ -435,6 +454,13 @@
     grid-template-columns: 1fr;
     gap: 2rem;
     padding: 2rem 1rem;
+  }
+
+  .demo-video {
+    max-width: none;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    justify-self: stretch;
   }
 
   .architecture-section {
