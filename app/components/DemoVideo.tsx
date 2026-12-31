@@ -3,7 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 
 // Add a clip by adding one line here.
-const CLIPS = ["/opensfeed-instagram.webm"];
+const CLIPS = [
+  "/demo-loops/opensfeed-instagram.webm",
+  "/demo-loops/opensfeed-x.webm",
+  "/demo-loops/opensfeed-reddit.webm",
+  "/demo-loops/opensfeed-threads.webm",
+];
 
 type DemoVideoProps = {
   className?: string;

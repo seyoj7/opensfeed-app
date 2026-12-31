@@ -494,16 +494,13 @@
   }
 
   .hero-actions {
-    flex-direction: column;
-    width: 100%;
     gap: 0.65rem;
   }
 
   .cta-primary,
   .cta-secondary {
-    width: 100%;
-    max-width: 260px;
-    padding: 0.78rem 1.4rem;
+    width: auto;
+    padding: 0.78rem 1.25rem;
     font-size: 0.88rem;
   }
 

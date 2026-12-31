@@ -84,10 +84,15 @@
   .site-footer-inner {
     height: auto;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
+    justify-content: space-between;
     padding: 0.9rem 1rem;
     gap: 0.65rem;
+  }
+
+  .site-footer-tagline {
+    display: none;
   }
 
   .site-footer-left,

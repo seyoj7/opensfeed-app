@@ -114,20 +114,16 @@ export function Navbar() {
               onClick={closeModal}
               aria-label="Close modal"
             >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
+              <span
+                className="icon-mask"
+                style={{
+                  width: 18,
+                  height: 18,
+                  WebkitMaskImage: "url(/SVGs/close.svg)",
+                  maskImage: "url(/SVGs/close.svg)",
+                }}
                 aria-hidden="true"
-              >
-                <path
-                  d="M6 6L18 18M18 6L6 18"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                  strokeLinecap="round"
-                />
-              </svg>
+              />
             </button>
 
             <h2 className="auth-modal-title" id="auth-modal-title">
@@ -140,29 +136,13 @@ export function Navbar() {
             </p>
 
             <button type="button" className="auth-google-btn">
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
+              <img
+                src="/SVGs/google.svg"
+                width={18}
+                height={18}
+                alt=""
                 aria-hidden="true"
-              >
-                <path
-                  fill="#EA4335"
-                  d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.3-2.04 3.01l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.47 0-.72-.06-1.42-.19-2.1H12z"
-                />
-                <path
-                  fill="#34A853"
-                  d="M12 22c2.75 0 5.06-.91 6.75-2.47l-3.3-2.56c-.91.61-2.08.98-3.45.98-2.65 0-4.9-1.79-5.7-4.2H2.89v2.64A10 10 0 0012 22z"
-                />
-                <path
-                  fill="#4A90E2"
-                  d="M6.3 13.75A5.99 5.99 0 016 12c0-.61.11-1.2.3-1.75V7.61H2.89A10 10 0 002 12c0 1.61.39 3.14 1.07 4.39l3.23-2.64z"
-                />
-                <path
-                  fill="#FBBC05"
-                  d="M12 6.05c1.5 0 2.84.52 3.9 1.53l2.92-2.92C17.05 2.99 14.74 2 12 2A10 10 0 002.89 7.61l3.41 2.64C7.1 7.84 9.35 6.05 12 6.05z"
-                />
-              </svg>
+              />
               <span>Continue with Google</span>
             </button>
 
