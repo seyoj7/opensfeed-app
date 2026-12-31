@@ -9,7 +9,7 @@ export function SignUpButton({
 }) {
   const openSignUp = () => {
     window.dispatchEvent(
-      new CustomEvent("opensfeed:open-auth", { detail: "signup" })
+      new CustomEvent("opensfeed:open-auth", { detail: "signup" }),
     );
   };
 

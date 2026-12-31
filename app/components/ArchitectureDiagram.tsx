@@ -110,8 +110,9 @@ export function ArchitectureDiagram() {
                 <br />
                 &nbsp;<span className="arch-k">&quot;frames&quot;</span>: 3,
                 <br />
-                &nbsp;<span className="arch-k">&quot;transcript&quot;</span>:{" "}
-                <span className="arch-s">&quot;...&quot;</span>
+                &nbsp;<span className="arch-k">
+                  &quot;transcript&quot;
+                </span>: <span className="arch-s">&quot;...&quot;</span>
                 {" }"}
               </div>
               <div className="arch-ai">The video matches the claim.</div>

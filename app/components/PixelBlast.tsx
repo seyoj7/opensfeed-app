@@ -1,10 +1,16 @@
-'use client';
+"use client";
 
-import { useEffect, useRef, type CSSProperties } from 'react';
-import './PixelBlast.css';
+import { useEffect, useRef, type CSSProperties } from "react";
+import "./PixelBlast.css";
 
-export type PixelBlastVariant = 'square' | 'circle' | 'triangle' | 'diamond' | 'cross' | 'ring';
-export type PixelBlastHoverEffect = 'reveal' | 'grow' | 'none';
+export type PixelBlastVariant =
+  | "square"
+  | "circle"
+  | "triangle"
+  | "diamond"
+  | "cross"
+  | "ring";
+export type PixelBlastHoverEffect = "reveal" | "grow" | "none";
 
 export interface PixelBlastProps {
   variant?: PixelBlastVariant;
@@ -76,16 +82,29 @@ type Settings = {
   dpr?: number;
 };
 
-type Program = { program: WebGLProgram; uniforms: Record<string, WebGLUniformLocation | null> };
+type Program = {
+  program: WebGLProgram;
+  uniforms: Record<string, WebGLUniformLocation | null>;
+};
 
 const MAX_CLICKS = 10;
 const INTRO_SECONDS = 1.8;
-const SHAPES: Record<string, number> = { square: 0, circle: 1, triangle: 2, diamond: 3, cross: 4, ring: 5 };
+const SHAPES: Record<string, number> = {
+  square: 0,
+  circle: 1,
+  triangle: 2,
+  diamond: 3,
+  cross: 4,
+  ring: 5,
+};
 const HOVERS: Record<string, number> = { none: 0, grow: 1, reveal: 2 };
-const bayer2 = (x: number, y: number): number => (Math.floor(x) / 2 + Math.floor(y) * Math.floor(y) * 0.75) % 1;
+const bayer2 = (x: number, y: number): number =>
+  (Math.floor(x) / 2 + Math.floor(y) * Math.floor(y) * 0.75) % 1;
 const bayer8 = (x: number, y: number): number =>
   (bayer2(x / 4, y / 4) * 0.25 + bayer2(x / 2, y / 2)) * 0.25 + bayer2(x, y);
-const BAYER_TABLE = Array.from({ length: 64 }, (_, i) => bayer8(i % 8, Math.floor(i / 8)).toFixed(6)).join(', ');
+const BAYER_TABLE = Array.from({ length: 64 }, (_, i) =>
+  bayer8(i % 8, Math.floor(i / 8)).toFixed(6),
+).join(", ");
 const RANGE_MIN = -6;
 const RANGE_MAX = 10;
 
@@ -449,7 +468,8 @@ void main() {
   }
 }`;
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, value));
 
 const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
   const shader = gl.createShader(type);
@@ -461,7 +481,10 @@ const compile = (gl: WebGL2RenderingContext, type: number, source: string) => {
   return null;
 };
 
-const link = (gl: WebGL2RenderingContext, fragmentSource: string): Program | null => {
+const link = (
+  gl: WebGL2RenderingContext,
+  fragmentSource: string,
+): Program | null => {
   const vertex = compile(gl, gl.VERTEX_SHADER, VERTEX);
   const fragment = compile(gl, gl.FRAGMENT_SHADER, fragmentSource);
   const program = gl.createProgram();
@@ -480,7 +503,7 @@ const link = (gl: WebGL2RenderingContext, fragmentSource: string): Program | nul
   for (let i = 0; i < count; i++) {
     const info = gl.getActiveUniform(program, i);
     if (!info) continue;
-    const name = info.name.replace(/\[0\]$/, '');
+    const name = info.name.replace(/\[0\]$/, "");
     uniforms[name] = gl.getUniformLocation(program, name);
   }
   return { program, uniforms };
@@ -499,22 +522,26 @@ const hexToRgb = (hex: string): number[] => {
 };
 
 const parseHex = (hex: string): number[] => {
-  let h = String(hex || '#ffffff')
-    .replace('#', '')
+  let h = String(hex || "#ffffff")
+    .replace("#", "")
     .trim();
   if (h.length === 3 || h.length === 4)
     h = h
       .slice(0, 3)
-      .split('')
-      .map(c => c + c)
-      .join('');
+      .split("")
+      .map((c) => c + c)
+      .join("");
   const num = parseInt(h.slice(0, 6), 16);
   if (Number.isNaN(num)) return [1, 1, 1];
-  return [((num >> 16) & 255) / 255, ((num >> 8) & 255) / 255, (num & 255) / 255];
+  return [
+    ((num >> 16) & 255) / 255,
+    ((num >> 8) & 255) / 255,
+    (num & 255) / 255,
+  ];
 };
 
 const randomFloat = () => {
-  if (typeof window !== 'undefined' && window.crypto?.getRandomValues) {
+  if (typeof window !== "undefined" && window.crypto?.getRandomValues) {
     const u32 = new Uint32Array(1);
     window.crypto.getRandomValues(u32);
     return u32[0] / 0xffffffff;
@@ -537,7 +564,7 @@ const invert3 = (m: number[]): number[] => {
     -(a * f - c * d) / det,
     C / det,
     -(a * h - b * g) / det,
-    (a * e - b * d) / det
+    (a * e - b * d) / det,
   ];
 };
 
@@ -545,13 +572,19 @@ const multiply3 = (x: number[], y: number[]): number[] => {
   const out: number[] = new Array(9);
   for (let r = 0; r < 3; r++) {
     for (let c = 0; c < 3; c++) {
-      out[r * 3 + c] = x[r * 3] * y[c] + x[r * 3 + 1] * y[3 + c] + x[r * 3 + 2] * y[6 + c];
+      out[r * 3 + c] =
+        x[r * 3] * y[c] + x[r * 3 + 1] * y[3 + c] + x[r * 3 + 2] * y[6 + c];
     }
   }
   return out;
 };
 
-const planeFor = (tiltX: number, tiltY: number, width: number, height: number) => {
+const planeFor = (
+  tiltX: number,
+  tiltY: number,
+  width: number,
+  height: number,
+) => {
   const ax = (tiltX * Math.PI) / 180;
   const ay = (tiltY * Math.PI) / 180;
   const depth = Math.max(width, height) * 1.25;
@@ -566,16 +599,26 @@ const planeFor = (tiltX: number, tiltY: number, width: number, height: number) =
     0,
     (Math.sin(ay) * Math.cos(ax)) / depth,
     -Math.sin(ax) / depth,
-    1
+    1,
   ];
-  const forward = multiply3(multiply3([1, 0, cx, 0, 1, cy, 0, 0, 1], tilt), [1, 0, -cx, 0, 1, -cy, 0, 0, 1]);
+  const forward = multiply3(multiply3([1, 0, cx, 0, 1, cy, 0, 0, 1], tilt), [
+    1,
+    0,
+    -cx,
+    0,
+    1,
+    -cy,
+    0,
+    0,
+    1,
+  ]);
   return invert3(forward);
 };
 
 const PixelBlast = ({
-  variant = 'square',
+  variant = "square",
   pixelSize = 3,
-  color = '#B497CF',
+  color = "#B497CF",
   accentColor,
   className,
   style,
@@ -597,7 +640,7 @@ const PixelBlast = ({
   twinkle = 0.25,
   drift = 0.2,
   driftAngle = 30,
-  hoverEffect = 'reveal',
+  hoverEffect = "reveal",
   hoverRadius = 140,
   autoRipple = 0,
   tiltX = 0,
@@ -605,7 +648,7 @@ const PixelBlast = ({
   intro = true,
   variation,
   lightMode = false,
-  dpr
+  dpr,
 }: PixelBlastProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -641,7 +684,7 @@ const PixelBlast = ({
     intro,
     variation,
     lightMode,
-    dpr
+    dpr,
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
@@ -649,12 +692,12 @@ const PixelBlast = ({
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    const gl = canvas?.getContext('webgl2', {
+    const gl = canvas?.getContext("webgl2", {
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
       depth: false,
-      stencil: false
+      stencil: false,
     });
     if (!container || !canvas || !gl) return undefined;
     const cellShader = link(gl, CELL_FRAGMENT);
@@ -671,27 +714,50 @@ const PixelBlast = ({
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA8,
+        1,
+        1,
+        0,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        null,
+      );
       return texture;
     };
     const targets = [0, 1].map(() => {
       const texture = makeTexture(gl.LINEAR);
       const framebuffer = gl.createFramebuffer();
       gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
-      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
+      gl.framebufferTexture2D(
+        gl.FRAMEBUFFER,
+        gl.COLOR_ATTACHMENT0,
+        gl.TEXTURE_2D,
+        texture,
+        0,
+      );
       return { texture, framebuffer };
     });
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const view: { width: number; height: number; ratio: number; plane: number[] | null; tiltKey: string } = {
+    const reduce =
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    const view: {
+      width: number;
+      height: number;
+      ratio: number;
+      plane: number[] | null;
+      tiltKey: string;
+    } = {
       width: 1,
       height: 1,
       ratio: 1,
       plane: null,
-      tiltKey: ''
+      tiltKey: "",
     };
-    const cells = { x: 0, y: 0, w: 1, h: 1, key: '' };
+    const cells = { x: 0, y: 0, w: 1, h: 1, key: "" };
     const pointer = { x: 0, y: 0, inside: false };
     const mouse = { x: 0, y: 0, ready: false };
     const clickPos = new Float32Array(MAX_CLICKS * 2).fill(-1);
@@ -701,7 +767,8 @@ const PixelBlast = ({
     let current = 0;
     let fresh = true;
     const seedOffset = settingsRef.current.variation;
-    const timeOffset = typeof seedOffset === 'number' ? seedOffset * 37 : randomFloat() * 1000;
+    const timeOffset =
+      typeof seedOffset === "number" ? seedOffset * 37 : randomFloat() * 1000;
     let elapsed = 0;
     let clock = 0;
     let presence = 0;
@@ -734,7 +801,7 @@ const PixelBlast = ({
           [w / 2, 0],
           [w / 2, h],
           [0, h / 2],
-          [w, h / 2]
+          [w, h / 2],
         ];
         minX = Infinity;
         maxX = -Infinity;
@@ -771,7 +838,17 @@ const PixelBlast = ({
       cells.h = height;
       for (const target of targets) {
         gl.bindTexture(gl.TEXTURE_2D, target.texture);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        gl.texImage2D(
+          gl.TEXTURE_2D,
+          0,
+          gl.RGBA8,
+          width,
+          height,
+          0,
+          gl.RGBA,
+          gl.UNSIGNED_BYTE,
+          null,
+        );
       }
       fresh = true;
     };
@@ -861,7 +938,17 @@ const PixelBlast = ({
       gl.uniform1f(mu.uTilted, view.plane ? 1 : 0);
       if (view.plane) {
         const m = view.plane;
-        gl.uniformMatrix3fv(mu.uPlane, false, [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]]);
+        gl.uniformMatrix3fv(mu.uPlane, false, [
+          m[0],
+          m[3],
+          m[6],
+          m[1],
+          m[4],
+          m[7],
+          m[2],
+          m[5],
+          m[8],
+        ]);
       }
       gl.bindVertexArray(vao);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -875,11 +962,17 @@ const PixelBlast = ({
       const cy = h - y;
       const z = m[6] * x + m[7] * cy + m[8];
       if (z <= 1e-4) return [-1e6, -1e6];
-      return [(m[0] * x + m[1] * cy + m[2]) / z, h - (m[3] * x + m[4] * cy + m[5]) / z];
+      return [
+        (m[0] * x + m[1] * cy + m[2]) / z,
+        h - (m[3] * x + m[4] * cy + m[5]) / z,
+      ];
     };
 
     const updatePlane = (s: Settings) => {
-      view.plane = s.tiltX || s.tiltY ? planeFor(s.tiltX, s.tiltY, canvas.width, canvas.height) : null;
+      view.plane =
+        s.tiltX || s.tiltY
+          ? planeFor(s.tiltX, s.tiltY, canvas.width, canvas.height)
+          : null;
       view.tiltKey = `${s.tiltX}:${s.tiltY}:${canvas.width}:${canvas.height}`;
     };
 
@@ -920,10 +1013,14 @@ const PixelBlast = ({
         nextAuto -= dt;
         if (nextAuto <= 0) {
           nextAuto = s.autoRipple * (0.7 + Math.random() * 0.6);
-          addRipple((0.15 + Math.random() * 0.7) * view.width, (0.15 + Math.random() * 0.7) * view.height);
+          addRipple(
+            (0.15 + Math.random() * 0.7) * view.width,
+            (0.15 + Math.random() * 0.7) * view.height,
+          );
         }
       }
-      for (let k = 0; k < MAX_CLICKS; k++) clickAge[k] = (clock - clickAt[k]) * 0.5;
+      for (let k = 0; k < MAX_CLICKS; k++)
+        clickAge[k] = (clock - clickAt[k]) * 0.5;
       const targetX = pointer.x * view.ratio;
       const targetY = (view.height - pointer.y) * view.ratio;
       const follow = 1 - Math.exp(-dt / 0.08);
@@ -931,24 +1028,36 @@ const PixelBlast = ({
         mouse.x += (targetX - mouse.x) * follow;
         mouse.y += (targetY - mouse.y) * follow;
       }
-      presence += ((pointer.inside ? 1 : 0) - presence) * (1 - Math.exp(-dt / 0.25));
+      presence +=
+        ((pointer.inside ? 1 : 0) - presence) * (1 - Math.exp(-dt / 0.25));
       const key = `${s.tiltX}:${s.tiltY}:${canvas.width}:${canvas.height}`;
       if (key !== view.tiltKey) updatePlane(s);
       layoutCells(s);
       const decay = s.hoverEffect ? Math.exp(-dt / 0.45) : 0;
       stepCells(s, decay);
       draw();
-      if (introClock < 1) introClock = Math.min(1, introClock + dt / INTRO_SECONDS);
-      let busy = !reduce && (s.speed !== 0 || s.drift !== 0 || s.twinkle > 0 || (s.autoRipple > 0 && s.enableRipples));
+      if (introClock < 1)
+        introClock = Math.min(1, introClock + dt / INTRO_SECONDS);
+      let busy =
+        !reduce &&
+        (s.speed !== 0 ||
+          s.drift !== 0 ||
+          s.twinkle > 0 ||
+          (s.autoRipple > 0 && s.enableRipples));
       busy = busy || introClock < 1 || presence > 0.001;
-      for (let k = 0; k < MAX_CLICKS; k++) busy = busy || (clickPos[k * 2] >= 0 && clickAge[k] < 8);
+      for (let k = 0; k < MAX_CLICKS; k++)
+        busy = busy || (clickPos[k * 2] >= 0 && clickAge[k] < 8);
       quiet = busy ? 0 : quiet + dt;
       if (quiet < 1.5) raf = requestAnimationFrame(frame);
     };
 
     function wake() {
       quiet = 0;
-      if (!raf && (visible || !settingsRef.current.autoPauseOffscreen) && !document.hidden) {
+      if (
+        !raf &&
+        (visible || !settingsRef.current.autoPauseOffscreen) &&
+        !document.hidden
+      ) {
         last = 0;
         raf = requestAnimationFrame(frame);
       }
@@ -958,7 +1067,11 @@ const PixelBlast = ({
       const rect = container.getBoundingClientRect();
       const x = event.clientX - rect.left;
       const y = event.clientY - rect.top;
-      return { x, y, inside: x >= 0 && y >= 0 && x <= rect.width && y <= rect.height };
+      return {
+        x,
+        y,
+        inside: x >= 0 && y >= 0 && x <= rect.width && y <= rect.height,
+      };
     };
 
     const onPointerMove = (event: PointerEvent) => {
@@ -1000,15 +1113,15 @@ const PixelBlast = ({
 
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
-    const intersection = new IntersectionObserver(entries => {
-      visible = entries.some(entry => entry.isIntersecting);
+    const intersection = new IntersectionObserver((entries) => {
+      visible = entries.some((entry) => entry.isIntersecting);
       if (visible) wake();
     });
     intersection.observe(container);
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerdown', onPointerDown, { passive: true });
-    document.documentElement.addEventListener('pointerleave', onPointerLeave);
-    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onPointerLeave);
+    document.addEventListener("visibilitychange", onVisibility);
     resize();
     wakeRef.current = wake;
 
@@ -1017,10 +1130,13 @@ const PixelBlast = ({
       wakeRef.current = null;
       resizeObserver.disconnect();
       intersection.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerdown', onPointerDown);
-      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
-      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerdown", onPointerDown);
+      document.documentElement.removeEventListener(
+        "pointerleave",
+        onPointerLeave,
+      );
+      document.removeEventListener("visibilitychange", onVisibility);
       for (const target of targets) {
         gl.deleteTexture(target.texture);
         gl.deleteFramebuffer(target.framebuffer);
@@ -1038,11 +1154,15 @@ const PixelBlast = ({
   return (
     <div
       ref={containerRef}
-      className={`pixel-blast-container${className ? ` ${className}` : ''}`}
+      className={`pixel-blast-container${className ? ` ${className}` : ""}`}
       style={style}
       aria-label="PixelBlast interactive background"
     >
-      <canvas ref={canvasRef} className="pixel-blast-canvas" aria-hidden="true" />
+      <canvas
+        ref={canvasRef}
+        className="pixel-blast-canvas"
+        aria-hidden="true"
+      />
     </div>
   );
 };

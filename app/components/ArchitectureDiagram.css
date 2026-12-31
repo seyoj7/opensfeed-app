@@ -178,7 +178,9 @@
 }
 
 .arch-tag {
-  font: 600 11px ui-monospace, monospace;
+  font:
+    600 11px ui-monospace,
+    monospace;
   color: #d9d9de;
   letter-spacing: 0.12em;
 }
@@ -196,7 +198,9 @@
   border: 1px solid transparent;
   border-radius: 10px;
   padding: 9px 10px;
-  font: 12px ui-monospace, monospace;
+  font:
+    12px ui-monospace,
+    monospace;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -314,7 +318,9 @@
   position: absolute;
   right: 3px;
   bottom: 2px;
-  font: 8px ui-monospace, monospace;
+  font:
+    8px ui-monospace,
+    monospace;
   background: #262626;
   padding: 1px 3px;
   border-radius: 3px;
@@ -322,7 +328,9 @@
 }
 
 .arch-tr {
-  font: 9.5px ui-monospace, monospace;
+  font:
+    9.5px ui-monospace,
+    monospace;
   color: #a0a0a8;
   line-height: 1.5;
 }
@@ -338,7 +346,9 @@
   border: 1px solid transparent;
   border-radius: 10px;
   padding: 7px 9px;
-  font: 9.5px/1.5 ui-monospace, monospace;
+  font:
+    9.5px/1.5 ui-monospace,
+    monospace;
   color: #a0a0a8;
 }
 

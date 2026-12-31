@@ -3,8 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Opensfeed — Give your AI access to the source.",
-  description:
-    "Opensfeed gives your AI the real data behind the link. Everything that was said, shown and shared, ready for your AI to read.",
+  description: "Opensfeed gives your AI the real data behind the link.",
 };
 
 export default function RootLayout({

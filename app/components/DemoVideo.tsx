@@ -3,12 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // Add a clip by adding one line here.
-const CLIPS = [
-  "/opensfeed-instagram.webm",
-  "/videos/opensfeed-x.mp4",
-  "/videos/opensfeed-reddit.mp4",
-  "/videos/opensfeed-threads.mp4",
-];
+const CLIPS = ["/opensfeed-instagram.webm"];
 
 type DemoVideoProps = {
   className?: string;
@@ -32,7 +27,7 @@ export default function DemoVideo({ className }: DemoVideoProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.25 }
+      { threshold: 0.25 },
     );
     observer.observe(box);
     return () => observer.disconnect();
@@ -76,7 +71,7 @@ export default function DemoVideo({ className }: DemoVideoProps) {
         }}
       />
       {/* Preload the next clip while the current one plays. */}
-      {inView && (
+      {inView && CLIPS.length > 1 && (
         <video
           key={CLIPS[nextIndex]}
           src={CLIPS[nextIndex]}

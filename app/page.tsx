@@ -7,6 +7,24 @@ import DemoVideo from "./components/DemoVideo";
 import PixelBlast from "./components/PixelBlast";
 import "./page.css";
 
+const PIXEL_BLAST_PROPS = {
+  variant: "square",
+  pixelSize: 3,
+  patternScale: 2,
+  patternDensity: 0.7,
+  softness: 0.65,
+  glow: 0.12,
+  speed: 0,
+  twinkle: 0,
+  drift: 0,
+  intro: false,
+  hoverEffect: "reveal",
+  enableRipples: true,
+  edgeFade: 0.25,
+  transparent: true,
+  lightMode: false,
+} as const;
+
 export default function Home() {
   return (
     <div className="home-shell">
@@ -15,24 +33,7 @@ export default function Home() {
       <main className="home-main">
         <section className="hero">
           <div className="hero-background">
-            <PixelBlast
-              variant="square"
-              pixelSize={3}
-              color="#A387C2"
-              patternScale={2}
-              patternDensity={0.7}
-              softness={0.65}
-              glow={0.12}
-              speed={0}
-              twinkle={0}
-              drift={0}
-              intro={false}
-              hoverEffect="reveal"
-              enableRipples
-              edgeFade={0.25}
-              transparent={true}
-              lightMode={false}
-            />
+            <PixelBlast {...PIXEL_BLAST_PROPS} color="#A387C2" />
           </div>
 
           <div className="hero-inner">
@@ -79,7 +80,9 @@ export default function Home() {
                   </svg>
                 </span>
                 <div className="demo-feature-text">
-                  <span className="demo-feature-title">Just paste the link</span>
+                  <span className="demo-feature-title">
+                    Just paste the link
+                  </span>
                   <span className="demo-feature-subtitle">
                     We grab the caption and the video for you.
                   </span>
@@ -278,24 +281,7 @@ export default function Home() {
         <section className="cta-section" aria-label="Get started">
           <div className="cta-panel">
             <div className="cta-panel-background">
-              <PixelBlast
-                variant="square"
-                pixelSize={3}
-                color="#8a8a8a"
-                patternScale={2}
-                patternDensity={0.7}
-                softness={0.65}
-                glow={0.12}
-                speed={0}
-                twinkle={0}
-                drift={0}
-                intro={false}
-                hoverEffect="reveal"
-                enableRipples
-                edgeFade={0.25}
-                transparent={true}
-                lightMode={false}
-              />
+              <PixelBlast {...PIXEL_BLAST_PROPS} color="#8a8a8a" />
             </div>
 
             <div className="cta-panel-content">

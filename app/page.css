@@ -31,8 +31,6 @@
 .hero-background {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: 0;
   pointer-events: none;
   background-color: transparent;
@@ -153,10 +151,16 @@
   border-color: rgba(255, 255, 255, 0.28);
 }
 
-.demo-section {
+.demo-section,
+.architecture-section,
+.platforms-section,
+.cta-section {
   width: 100%;
   max-width: 1360px;
   margin: 0 auto;
+}
+
+.demo-section {
   padding: 2.5rem 1.75rem;
   display: grid;
   grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
@@ -205,8 +209,6 @@
   padding: 0.8rem 1rem;
   border-radius: 14px;
   background-color: #1c1c1c;
-  border: none;
-  box-shadow: none;
 }
 
 .demo-feature-icon {
@@ -272,15 +274,13 @@
 }
 
 .architecture-section {
-  width: 100%;
-  max-width: 1360px;
-  margin: 0 auto;
   padding: 5rem 1.75rem 2.5rem;
   text-align: center;
   scroll-margin-top: 5rem;
 }
 
-.architecture-heading {
+.architecture-heading,
+.platforms-heading {
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -289,20 +289,9 @@
 }
 
 .platforms-section {
-  width: 100%;
-  max-width: 1360px;
-  margin: 0 auto;
   padding: 2.5rem 1.75rem;
   text-align: center;
   scroll-margin-top: 5rem;
-}
-
-.platforms-heading {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  color: var(--text-primary);
-  margin-bottom: 2rem;
 }
 
 .platforms-bar {
@@ -358,9 +347,6 @@
 }
 
 .cta-section {
-  width: 100%;
-  max-width: 1360px;
-  margin: 0 auto;
   padding: 2.5rem 1.75rem 5rem;
 }
 
@@ -370,7 +356,6 @@
   border-radius: 28px;
   background-color: #161616;
   border: 1px solid #222222;
-  box-shadow: none;
   padding: 6rem 2rem;
   overflow: hidden;
   display: flex;
@@ -383,8 +368,6 @@
 .cta-panel-background {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
   z-index: 0;
   pointer-events: none;
   opacity: 0.58;
